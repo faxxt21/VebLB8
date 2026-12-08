@@ -1,0 +1,114 @@
+{% extends "base.html" %} {% block title %}CatBreeds{% endblock %} {% block
+content %}
+<div class="mb-3">
+  <a href="javascript:history.back()" class="btn btn-sm btn-outline-light"
+    >Назад</a
+  >
+</div>
+{% if error %}
+<div class="alert alert-danger" role="alert">{{ error }}</div>
+{% elif breed %}
+<div class="panel panel-lg">
+  <div class="row g-4">
+    <div class="col-md-5">
+      <div class="cat-photo cat-photo-lg">
+        {% if breed.image_url %}<img
+          src="{{ breed.image_url }}"
+          alt="{{ breed.name }}"
+        />{% else %}
+        <div class="nophoto">Фото відсутнє</div>
+        {% endif %}
+      </div>
+    </div>
+    <div class="col-md-7">
+      <h1 class="detail-title mb-2">{{ breed.name }}</h1>
+      <div class="chips mb-3">
+        <span class="chip">{{ breed.origin }}</span>
+        {% for t in breed.temperament.split(',') %}<span class="chip"
+          >{{ t.strip() }}</span
+        >{% endfor %}
+      </div>
+      <p class="mb-4">{{ breed.description }}</p>
+      <dl class="row small mb-3 facts">
+        <dt class="col-sm-4">Тривалість життя</dt>
+        <dd class="col-sm-8">{{ breed.life_span }}</dd>
+        <dt class="col-sm-4">Вага</dt>
+        <dd class="col-sm-8">{{ breed.weight }}</dd>
+        <dt class="col-sm-4">ID в TheCatAPI</dt>
+        <dd class="col-sm-8">{{ breed.external_id }}</dd>
+      </dl>
+      {% if breed.wikipedia_url %}
+      <p class="small">
+        <a href="{{ breed.wikipedia_url }}" target="_blank" rel="noopener"
+          >Читати у Вікіпедії</a
+        >
+      </p>
+      {% endif %} {% if is_saved %}
+      <div class="d-flex align-items-center gap-3">
+        <span class="chip chip-saved">Вже у збережених</span
+        ><a href="{{ url_for('saved') }}" class="btn btn-sm btn-outline-light"
+          >До збережених</a
+        >
+      </div>
+      {% else %}
+      <form
+        action="{{ url_for('save_item') }}"
+        method="post"
+        class="row g-2 align-items-end"
+      >
+        <input
+          type="hidden"
+          name="external_id"
+          value="{{ breed.external_id }}"
+        />
+        <input type="hidden" name="name" value="{{ breed.name }}" />
+        <input type="hidden" name="origin" value="{{ breed.origin }}" />
+        <input
+          type="hidden"
+          name="temperament"
+          value="{{ breed.temperament }}"
+        />
+        <input
+          type="hidden"
+          name="description"
+          value="{{ breed.description }}"
+        />
+        <input type="hidden" name="life_span" value="{{ breed.life_span }}" />
+        <input type="hidden" name="weight" value="{{ breed.weight }}" />
+        <input type="hidden" name="image_url" value="{{ breed.image_url }}" />
+        <input
+          type="hidden"
+          name="wikipedia_url"
+          value="{{ breed.wikipedia_url }}"
+        />
+        <div class="col-sm-3">
+          <label class="form-label small text-secondary">Оцінка (0–5)</label>
+          <input
+            type="number"
+            name="rating"
+            step="0.5"
+            min="0"
+            max="5"
+            value="5"
+            class="form-control"
+          />
+        </div>
+        <div class="col-sm-5">
+          <label class="form-label small text-secondary">Нотатка</label>
+          <input
+            type="text"
+            name="note"
+            maxlength="300"
+            class="form-control"
+            placeholder="Наприклад: хочу таку вдома"
+          />
+        </div>
+        <div class="col-sm-4 d-grid">
+          <button type="submit" class="btn btn-primary">Зберегти</button>
+        </div>
+      </form>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endif %} {% endblock %}

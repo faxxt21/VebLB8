@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}CatBreeds{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
+  <h1 class="page-title">Збережені породи <span class="text-secondary fw-normal">({{ items|length }})</span></h1>
+  <a href="{{ url_for('home') }}" class="btn btn-primary btn-sm">Знайти нову породу</a>
+</div>
+{% if notice %}<div class="notice" role="status">{{ notice }}</div>{% endif %}
+<form action="{{ url_for('saved') }}" method="get" class="panel row g-2 mb-4 mx-0 py-3">
+  <div class="col-md-5">
+    <input type="text" name="q" class="form-control" placeholder="Назва, країна або характер" value="{{ q or '' }}" aria-label="Пошук" />
+  </div>
+  <div class="col-md-3">
+    <select name="origin" class="form-select" aria-label="Країна походження">
+      <option value="">Усі країни</option>
+      {% for o in origins %}
+      <option value="{{ o }}" {{ 'selected' if selected_origin == o }}>{{ o }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="col-md-2">
+    <select name="sort" class="form-select" aria-label="Сортування">
+      <option value="newest" {{ 'selected' if sort_by == 'newest' }}>Спочатку нові</option>
+      <option value="rating" {{ 'selected' if sort_by == 'rating' }}>За оцінкою</option>
+      <option value="name" {{ 'selected' if sort_by == 'name' }}>За назвою</option>
+    </select>
+  </div>
+  <div class="col-md-2 d-flex gap-2">
+    <button type="submit" class="btn btn-outline-light flex-grow-1">Застосувати</button>
+    {% if q or selected_origin or sort_by != 'newest' %}<a href="{{ url_for('saved') }}" class="btn btn-outline-light" title="Скинути фільтри" aria-label="Скинути фільтри">×</a>{% endif %}
+  </div>
+</form>
+{% if items %}
+<div class="row g-4">
+  {% for item in items %}
+  <div class="col-md-6 col-xl-4">
+    <div class="breed-card">
+      <div class="cat-photo">
+        {% if item["image_url"] %}<img src="{{ item['image_url'] }}" alt="{{ item['name'] }}" loading="lazy" />{% else %}<div class="nophoto">Фото відсутнє</div>{% endif %}
+      </div>
+      <div class="d-flex justify-content-between align-items-start gap-2">
+        <h2 class="breed-name">{{ item["name"] }}</h2>
+        <span class="rating mt-3">★ {{ item["rating"] }}</span>
+      </div>
+      <div class="chips mb-2"><span class="chip">{{ item["origin"] }}</span></div>
+      <div class="meta"><span><b>Життя</b> {{ item["life_span"] or "—" }}</span><span><b>Вага</b> {{ item["weight"] or "—" }}</span></div>
+      {% if item["note"] %}<div class="note">Нотатка: {{ item["note"] }}</div>{% endif %}
+      <div class="card-actions justify-content-end mt-3">
+        <a href="{{ url_for('edit_item', item_id=item['id']) }}" class="btn btn-sm btn-outline-light">Редагувати</a>
+        <form action="{{ url_for('delete_item', item_id=item['id']) }}" method="post" onsubmit="return confirm('Видалити цю породу зі збережених?');">
+          <button type="submit" class="btn btn-sm btn-outline-danger">Видалити</button>
+        </form>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% else %}
+<div class="empty">Тут поки порожньо. <a href="{{ url_for('home') }}">Знайдіть породу</a> і збережіть її.</div>
+{% endif %}
+{% endblock %}

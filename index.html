@@ -1,0 +1,44 @@
+{% extends "base.html" %} {% block title %}CatBreeds{% endblock %} {% block
+content %}
+<div class="row justify-content-center py-lg-4">
+  <div class="col-lg-9">
+    <h1 class="hero-title mb-3">Знайдіть породу кота</h1>
+    <p class="text-secondary mb-4">Введіть назву породи англійською.</p>
+    {% if error %}
+    <div class="alert alert-danger" role="alert">{{ error }}</div>
+    {% endif %}
+    <form action="{{ url_for('search') }}" method="get" class="panel panel-lg">
+      <div class="row g-2">
+        <div class="col-sm-9">
+          <input
+            type="text"
+            name="query"
+            class="form-control form-control-lg search-input"
+            placeholder="Siamese, Bengal, Maine Coon..."
+            value="{{ query or '' }}"
+            aria-label="Назва породи"
+            autofocus
+          />
+        </div>
+        <div class="col-sm-3 d-grid">
+          <button type="submit" class="btn btn-primary btn-lg">Знайти</button>
+        </div>
+      </div>
+      {% if recent_history %}
+      <div class="mt-4">
+        <div class="small text-secondary mb-2">Ви шукали нещодавно</div>
+        <div class="d-flex flex-wrap gap-2">
+          {% for item in recent_history %}
+          <a
+            href="{{ url_for('search', query=item['query']) }}"
+            class="btn btn-sm btn-outline-light"
+            >{{ item["query"] }}</a
+          >
+          {% endfor %}
+        </div>
+      </div>
+      {% endif %}
+    </form>
+  </div>
+</div>
+{% endblock %}

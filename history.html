@@ -1,0 +1,17 @@
+{% extends "base.html" %} {% block title %}CatBreeds{% endblock %} {% block
+content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h1 class="page-title">Історія пошукових запитів</h1>
+  <a href="{{ url_for('home') }}" class="btn btn-outline-light btn-sm"
+    >Новий пошук</a
+  >
+</div>
+{% if history %} {% for item in history %}
+<a href="{{ url_for('search', query=item['query']) }}" class="history-item"
+  ><span>{{ item["query"] }}</span><small>{{ item["searched_at"] }}</small></a
+>
+{% endfor %} {% else %}
+<div class="empty">
+  Історія порожня. <a href="{{ url_for('home') }}">Зробіть перший пошук</a>.
+</div>
+{% endif %} {% endblock %}
