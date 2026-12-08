@@ -26,18 +26,6 @@ TheCatAPI та ведення власної колекції улюблених
 | `GET https://api.thecatapi.com/v1/breeds/search?q=<назва>&attach_image=1` | пошук порід за назвою |
 | `GET https://api.thecatapi.com/v1/breeds/<id>`                            | деталі однієї породи  |
 
-## Структура проєкту
-
-```
-cat_app/
-├── app.py            # маршрути Flask (сторінки та REST API), обробка помилок
-├── api_service.py    # робота з TheCatAPI: перевірка запиту, пошук, нормалізація даних
-├── database.py       # SQLite: усі SQL-запити (параметризовані)
-├── cats.db           # база даних (створюється автоматично)
-├── templates/        # base, index, results, breed_detail, saved, edit, history
-└── static/style.css  # стилі
-```
-
 ## Структура бази даних
 
 **saved_breeds**
